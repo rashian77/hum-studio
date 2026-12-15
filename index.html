@@ -72,6 +72,11 @@ button.mini{padding:4px 8px;font-size:.8rem}
 #msg.err{color:var(--bad)}
 .chart{overflow-x:auto;margin-top:8px}
 canvas{display:block}
+.recbox{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:6px 0 10px}
+a.mini{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.8rem;color:var(--ink);text-decoration:none;background:var(--surface)}
+#recinfo.err{color:var(--bad)}
+a.mini[hidden]{display:none}
+button:disabled{opacity:.45;cursor:default}
 .warnline{color:var(--warn);font-size:.85rem;margin:6px 0 0}
 @media (max-width:560px){.crow{grid-template-columns:auto 1fr 1fr}.crow .btns{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -116,9 +121,22 @@ canvas{display:block}
 
 <section id="s3">
   <h2>3. 허밍</h2>
-  <p class="hint">휴대폰 녹음기나 음성 메모로 녹음한 파일을 불러옵니다. 이 화면에서는 마이크를 쓸 수 없어요. 설정한 템포에 맞춰 부르고, 첫 소리가 몇 박째인지 아래에서 알려 주세요.</p>
+  <p class="hint">앱에서 바로 녹음하거나, 음성 메모로 녹음한 파일을 불러옵니다. 녹음할 때는 <b>이어폰</b>을 끼세요. 스피커로 클릭이 나오면 마이크에 섞여요.</p>
+  <div class="recbox">
+    <div class="row" style="margin-top:0">
+      <button class="pri" id="rec">● 카운트인 후 녹음</button>
+      <button id="recstop" disabled>녹음 멈추기</button>
+      <label class="f" for="guide" style="min-width:170px">녹음하며 들을 소리<select id="guide"><option value="click">클릭만</option><option value="both">클릭 + 코드 반주</option><option value="chords">코드 반주만</option></select></label>
+    </div>
+    <div class="row">
+      <label class="f" for="lat" style="max-width:150px">녹음 지연 보정 (ms)<input id="lat" type="number" min="-200" max="600" step="5" value="0"></label>
+      <button id="calib" style="align-self:flex-end">지연 측정 (손뼉 8번)</button>
+      <a id="recdl" class="mini" hidden download="humming.wav" style="align-self:flex-end">녹음 파일 저장</a>
+    </div>
+    <p class="hint" id="recinfo">한 마디 카운트인 뒤 1마디 1박부터 설정한 마디 수만큼 녹음하고 저절로 멈춰요. 처음 한 번은 "지연 측정"으로 이어폰과 마이크의 지연을 맞춰 두세요.</p>
+  </div>
   <div class="grid">
-    <label class="f" for="hf">허밍 파일<input id="hf" type="file" accept="audio/*,.m4a,.mp3,.wav"></label>
+    <label class="f" for="hf">또는 허밍 파일<input id="hf" type="file" accept="audio/*,.m4a,.mp3,.wav"></label>
     <label class="f" for="fb">첫 소리가<select id="fb"><option value="1">1박</option><option value="2">2박</option><option value="3">3박</option><option value="4">4박</option></select></label>
     <label class="f" for="off">미세 조정 (ms)<input id="off" type="number" min="-500" max="500" step="10" value="0"></label>
   </div>
@@ -189,7 +207,7 @@ const PRESETS=[
 const GENRES=[['all','전체'],['pop','팝·싱어송라이터'],['jazz','재즈'],['blues','블루스'],['jpop','J팝 왕도'],['flam','플라멩코·록'],['soul','소울·R&B'],['wan','완 님 곡 습관']];
 
 let keyRoot=4,keyMode=0,bpm=92,bpb=4,feel=0,bars=8,tl=[],lastPreset=null,flat=false,sel=-1;
-let ctx=null,cur=null,aud=null,HUM=false,origin=0;
+let ctx=null,cur=null,aud=null,HUM=false,origin=0,REC=null;
 let FRM=[],CN=[],WT=[],O=[],P=[],D=[],RUN=null,HOP=.032,TOFF=.128,mxO=1,tA=0,tE=0;
 
 const AC=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
@@ -285,7 +303,7 @@ function guessGrid(){let best={sc:-9,bpm:100,feel:0};
 /* 박 위치와 코드별 적합도 */
 function recalc(){
   if(!HUM)return;
-  const bt=60/bpm;let l=tA-(+$('fb').value-1)*bt+(+$('off').value||0)/1000;
+  const bt=60/bpm;let l=(REC?REC.origin:tA-(+$('fb').value-1)*bt)+(+$('off').value||0)/1000;
   if($('auto').checked){let bs=-9,bd=0;for(let k=-2;k<=2;k++){const d=k/32*bt,s=gscore(bpm,feel,l+d)-.03*Math.abs(k);if(s>bs){bs=s;bd=d}}l+=bd;$('autoinfo').textContent=`박 위치를 ${Math.round(bd*1000)}ms 옮겨 맞췄어요.`}
   else $('autoinfo').textContent='';
   origin=l;refresh()}
@@ -419,10 +437,10 @@ function stopPlay(){if(!cur)return;const m=cur;cur=null;try{m.g.gain.setTargetAt
 function play(chords,o){
   const c=AC();c.resume();stopPlay();
   const mg=c.createGain();mg.connect(c.destination);const me={g:mg,n:[]};cur=me;
-  const bt=60/bpm,total=bars*bpb,cnt=$('cnt').checked,off=cnt?bpb:0,now=c.currentTime+.15,hz=m=>440*Math.pow(2,(m-69)/12);
+  const bt=60/bpm,total=bars*bpb,cnt=o.cnt??$('cnt').checked,off=cnt?bpb:0,now=o.t0??c.currentTime+.15,hz=m=>440*Math.pow(2,(m-69)/12);
   const tone=(f,t,d,ty,v)=>{const os=c.createOscillator(),g=c.createGain();os.type=ty;os.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+d);os.connect(g).connect(mg);me.n.push(os);os.start(t);os.stop(t+d+.05)};
   const click=(t,acc)=>{const os=c.createOscillator(),g=c.createGain();os.frequency.value=acc?1600:1000;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.05);os.connect(g).connect(mg);me.n.push(os);os.start(t);os.stop(t+.06)};
-  const metro=$('metro').checked;
+  const metro=o.metro??$('metro').checked;
   for(let k=-off;k<total;k++){if(k<0||metro)click(now+(k+off)*bt,((k%bpb)+bpb)%bpb===0)}
   chords.forEach(ch=>{
     const r=48+((keyRoot+ch.s)%12),t=now+(off+ch.start)*bt,d=Math.min(Math.max(.4,ch.len*bt),3);
@@ -432,7 +450,89 @@ function play(chords,o){
     if(origin>=0)s.start(t0,origin,dur);else s.start(t0-origin,0,dur+origin)}
   if(o.main){const t0=now+off*bt;const step=()=>{if(cur!==me)return;const ph=$('ph'),pos=(c.currentTime-t0)/bt;
     if(ph){ph.style.display=pos>=0&&pos<=total?'block':'none';ph.style.left=Math.max(0,pos)/total*100+'%'}
-    if(pos>total+1){stopPlay();return}requestAnimationFrame(step)};requestAnimationFrame(step)}}
+    if(pos>total+1){stopPlay();return}requestAnimationFrame(step)};requestAnimationFrame(step)}
+  return {now,T1:now+off*bt}}
+
+/* 녹음: 카운트인 클릭을 들으며 마이크로 녹음한다. 소리는 기기 밖으로 나가지 않는다.
+   박 위치는 카운트인 시각으로 정하고, 이어폰·마이크 지연은 '녹음 지연 보정'으로 더한다. */
+let MIC=null,RECNOW=null,wkReady=null;
+const LATKEY='hs.latency',sleep=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms)));
+const recSay=(t,e)=>{const m=$('recinfo');m.textContent=t;m.className='hint'+(e?' err':'')};
+const latSec=()=>(+$('lat').value||0)/1000;
+$('lat').value=+(localStorage.getItem(LATKEY)||0)||0;
+$('lat').onchange=()=>{localStorage.setItem(LATKEY,+$('lat').value||0);if(REC){REC.origin=REC.base+latSec();recalc()}};
+async function getMic(){
+  if(MIC&&MIC.active)return MIC;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nomic');
+  MIC=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  return MIC}
+const micErr=e=>recSay(e&&e.message==='nomic'?'이 브라우저에서는 마이크를 쓸 수 없어요. 녹음 파일을 불러와 주세요.':'마이크를 열지 못했어요. 브라우저의 마이크 허용을 확인해 주세요. Claude 아티팩트 화면 안에서는 녹음이 막혀 있어요.',1);
+const WK="class R extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage({t:currentTime,d:c.slice(0)});return true}}registerProcessor('hs-rec',R)";
+async function capture(c,stream){
+  const src=c.createMediaStreamSource(stream),chunks=[],sink=c.createGain();let t0=null,node=null;
+  sink.gain.value=0;sink.connect(c.destination);
+  const push=(t,d)=>{if(t0===null)t0=t;chunks.push(d)};
+  if(c.audioWorklet&&window.AudioWorkletNode){
+    try{if(!wkReady)wkReady=c.audioWorklet.addModule(URL.createObjectURL(new Blob([WK],{type:'application/javascript'})));await wkReady;
+      node=new AudioWorkletNode(c,'hs-rec');node.port.onmessage=e=>push(e.data.t,e.data.d)}catch(e){node=null}}
+  if(!node){node=c.createScriptProcessor(2048,1,1);node.onaudioprocess=e=>push(e.playbackTime,new Float32Array(e.inputBuffer.getChannelData(0)))}
+  src.connect(node);node.connect(sink);
+  return {stop(){try{src.disconnect();node.disconnect();sink.disconnect()}catch(e){}if(node.port)node.port.onmessage=null;else node.onaudioprocess=null;
+    const n=chunks.reduce((a,b)=>a+b.length,0),x=new Float32Array(n);let k=0;for(const d of chunks){x.set(d,k);k+=d.length}
+    return {x,t0:t0??c.currentTime,sr:c.sampleRate}}}}
+function wav(x,sr){const b=new ArrayBuffer(44+x.length*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+x.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,x.length*2,true);
+  for(let i=0;i<x.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
+function setDL(x,sr){const a=$('recdl');if(a.href)URL.revokeObjectURL(a.href);
+  if(!x){a.hidden=true;a.removeAttribute('href');return}
+  a.href=URL.createObjectURL(wav(x,sr));a.download=`humming-${bpm}bpm.wav`;a.hidden=false}
+function recButtons(on){$('rec').disabled=on;$('calib').disabled=on;$('recstop').disabled=!on}
+$('rec').onclick=async()=>{
+  if(RECNOW)return;const c=AC();await c.resume();
+  let stream;try{stream=await getMic()}catch(e){micErr(e);return}
+  const cap=await capture(c,stream),g=$('guide').value,bt=60/bpm,total=bars*bpb;
+  const t=play(g==='click'?[]:tl,{hum:false,main:true,cnt:true,metro:g!=='chords',t0:c.currentTime+.3});
+  RECNOW={cap,T1:t.T1,bt,timer:setTimeout(finishRec,(t.T1+total*bt+.4-c.currentTime)*1000)};
+  recButtons(true);recSay(`카운트인 ${bpb}박 뒤 녹음돼요. 약 ${Math.round(total*bt)}초 뒤 저절로 멈춰요.`)};
+$('recstop').onclick=()=>finishRec();
+async function finishRec(){
+  const r=RECNOW;if(!r||!r.cap)return;RECNOW=null;clearTimeout(r.timer);stopPlay();recButtons(false);
+  const {x,t0,sr}=r.cap.stop(),base=r.T1-t0;
+  const cut=Math.floor((base+latSec()-r.bt/2)*sr);if(cut>0)x.fill(0,0,Math.min(cut,x.length));
+  if(x.length<sr)return recSay('녹음이 너무 짧아요. 다시 해 주세요.',1);
+  const buf=AC().createBuffer(1,x.length,sr);buf.copyToChannel(x,0);
+  aud=buf;REC={base,origin:base+latSec()};$('hf').value='';
+  $('auto').checked=false;$('fb').value=1;$('off').value=0;setDL(x,sr);
+  recSay('녹음했어요. 박 위치는 카운트인에 맞췄어요. 어긋나 보이면 녹음 지연 보정이나 미세 조정을 바꿔 보세요.');
+  if(!features()){HUM=false;say('소리를 거의 못 찾았어요. 마이크 가까이에서 조금 더 크게 허밍해 주세요.',1);refresh();return}
+  HUM=true;say(`녹음을 분석했어요. 소리 구간은 약 ${(tE-tA).toFixed(1)}초입니다.`);
+  if(!tl.length)usePreset(PRESETS[0]);recalc()}
+/* 지연 측정: 클릭 10번 중 셋째부터 손뼉을 맞춰 치면, 손뼉이 녹음에 찍힌 시각과 클릭 시각의 차이(중앙값)를 지연으로 쓴다. */
+function onsets(x,sr,t0){const hop=Math.max(1,Math.round(sr*.005)),env=[];
+  for(let i=0;i+hop<=x.length;i+=hop){let e=0;for(let j=0;j<hop;j++){const a=Math.abs(x[i+j]);if(a>e)e=a}env.push(e)}
+  const mx=env.reduce((a,b)=>Math.max(a,b),0);if(mx<.01)return [];
+  const th=mx*.3,out=[];let last=-1;
+  for(let i=1;i<env.length;i++)if(env[i]>th&&env[i-1]<=th&&(last<0||i-last>16)){out.push(t0+i*hop/sr);last=i}
+  return out}
+function median(a){const b=a.slice().sort((p,q)=>p-q),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
+$('calib').onclick=async()=>{
+  if(RECNOW)return;const c=AC();await c.resume();
+  let stream;try{stream=await getMic()}catch(e){micErr(e);return}
+  const cap=await capture(c,stream),n=10,iv=.6,t0=c.currentTime+.5,clicks=[];
+  for(let k=0;k<n;k++)clicks.push(t0+k*iv);
+  play([],{hum:false,main:false,cnt:false,metro:false,t0});
+  const mg=cur.g;clicks.forEach((t,k)=>{const os=c.createOscillator(),g=c.createGain();os.frequency.value=k<2?1600:1000;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.05);os.connect(g).connect(mg);cur.n.push(os);os.start(t);os.stop(t+.06)});
+  RECNOW={calib:true,clicks};recButtons(true);$('recstop').disabled=true;
+  recSay('클릭이 10번 나와요. 처음 두 번(높은 소리)은 듣기만 하고, 셋째부터 클릭에 맞춰 손뼉을 치거나 "탁" 하고 소리 내 주세요.');
+  await sleep((t0+n*iv+.5-c.currentTime)*1000);
+  const {x,t0:ct,sr}=cap.stop();stopPlay();RECNOW=null;recButtons(false);
+  const on=onsets(x,sr,ct),d=[];
+  for(let k=2;k<n;k++){let best=null;for(const t of on){const dd=t-clicks[k];if(dd>-.15&&dd<.45&&(best===null||Math.abs(dd)<Math.abs(best)))best=dd}if(best!==null)d.push(best)}
+  if(d.length<4)return recSay('손뼉 소리를 거의 못 찾았어요. 마이크 가까이에서 조금 더 크게 다시 해 주세요.',1);
+  const m=median(d),spread=median(d.map(v=>Math.abs(v-m))),ms=Math.round(m*1000/5)*5;
+  $('lat').value=ms;localStorage.setItem(LATKEY,ms);if(REC){REC.origin=REC.base+ms/1000;recalc()}
+  recSay(`지연을 ${ms}ms로 맞췄어요 (손뼉 ${d.length}번 기준${spread>.04?', 손뼉 간격이 들쭉날쭉해서 한 번 더 재 보길 권해요':''}).`)};
 
 /* 입력 연결 */
 $('kroot').innerHTML=SH.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('kroot').value=keyRoot;
@@ -464,7 +564,7 @@ $('play').onclick=()=>play(tl,{hum:$('withhum').checked&&!!aud,main:true});
 $('stop').onclick=stopPlay;
 
 $('hf').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;say('소리를 분석하는 중…');
+  const f=e.target.files[0];if(!f)return;say('소리를 분석하는 중…');REC=null;setDL(null);
   try{aud=await AC().decodeAudioData(await f.arrayBuffer())}catch(err){say('이 파일은 읽을 수 없어요. mp3, m4a, wav 파일을 써 주세요.',1);return}
   await new Promise(r=>setTimeout(r,30));
   if(!features()){HUM=false;say('소리를 거의 못 찾았어요. 조금 더 크고 또렷하게 허밍한 파일을 써 주세요.',1);refresh();return}
@@ -472,7 +572,7 @@ $('hf').onchange=async e=>{
   if(!tl.length)usePreset(PRESETS[0]);recalc()};
 $('estkey').onclick=()=>{if(!HUM)return say('먼저 허밍 파일을 불러와 주세요.',1);const k=guessKey();$('kroot').value=k[0];$('kmode').value=k[1];$('kroot').onchange()};
 $('esttempo').onclick=()=>{if(!HUM)return say('먼저 허밍 파일을 불러와 주세요.',1);const g=guessGrid();$('bpm').value=g.bpm;$('feel').value=g.feel;$('bpm').onchange();say(`템포를 ${g.bpm}로 추정했어요. 두 배나 절반으로 잡히면 직접 고쳐 주세요.`)};
-$('clearhum').onclick=()=>{stopPlay();HUM=false;aud=null;CN=[];WT=[];P=[];$('hf').value='';$('autoinfo').textContent='';say('허밍을 지웠어요.');refresh()};
+$('clearhum').onclick=()=>{stopPlay();HUM=false;aud=null;REC=null;setDL(null);CN=[];WT=[];P=[];$('hf').value='';$('autoinfo').textContent='';say('허밍을 지웠어요.');refresh()};
 
 readSettings();
 lastPreset=PRESETS[0];tl=build(PRESETS[0],ivBeats());refresh();
