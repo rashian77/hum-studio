@@ -1,0 +1,8 @@
+# 개인 음원과 녹음은 올리지 않아요
+*.wav
+*.m4a
+*.mp3
+*.aiff
+*.caf
+node_modules/
+.DS_Store
