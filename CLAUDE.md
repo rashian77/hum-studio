@@ -12,8 +12,8 @@
 - `features()`: FFT로 프레임별 12음 분포(CN), 세기(WT), 시작점(P), 지배음(D), 지속 길이(RUN).
 - `fitRange(a,b,chord)`: 코드 구간의 멜로디 적합도. 강박과 긴 음에 가중치.
 - `alts(i)`: 적합도가 낮은 코드의 대안. `wmel` 슬라이더로 멜로디 일치와 습관 비중 조절.
-- `recommend()`: 템포에서 코드 변경 간격 추천(코드 길이 1~4초).
+- `recommend()`: 템포에서 코드 변경 간격 추천(코드 길이 1–4초).
 - 타임라인: `{s, q, start, len}`. `s`는 키 으뜸음에서 반음 수, `start`와 `len`은 박 단위.
 
 ## 시험
-`tests/`에서 `python3 make_hum.py && node test_fit.js`. 고칠 때마다 86~89% / 4~31% 기준이 무너지지 않는지 확인한다.
+`tests/`에서 `python3 make_hum.py && node test_fit.js`. 고칠 때마다 86–89% / 4–31% 기준이 무너지지 않는지 확인한다.
