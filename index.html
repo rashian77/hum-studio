@@ -195,6 +195,7 @@ const PRESETS=[
  {id:'pop3',g:'pop',name:'홉스카치 IV–V–vi–I',maj:['IV','V','vi','I'],min:['VI','VII','i','III'],src:'Open Music Theory, 교재'},
  {id:'jazz1',g:'jazz',name:'ii–V–I',maj:['ii7:1','V7:1','Imaj7:2'],min:['iiø7:1','V7:1','i7:2'],src:'Open Music Theory, 교재'},
  {id:'jazz2',g:'jazz',name:'턴어라운드 I–vi–ii–V',maj:['Imaj7','vi7','ii7','V7'],min:null,src:'Open Music Theory, 교재'},
+ {id:'jazz3',g:'jazz',name:'콜트레인 체인지 (장3도 순환)',maj:['Imaj7','bIII7','bVImaj7','VII7','IIImaj7','V7'],min:null,src:'Wikipedia (Coltrane changes). 조 중심 I→♭VI→III가 장3도씩 내려가고, 각 조 앞에 그 조의 V7을 둠. B 키면 B–D7–G–B♭7–E♭–F♯7. 이 순서와 같은 길이 배분은 이 앱의 단순화'},
  {id:'blues',g:'blues',name:'12마디 블루스',maj:['I7:4','IV7:2','I7:2','V7:1','IV7:1','I7:2'],min:null,bars:12,src:'Music Theory for the 21st-Century Classroom. 도미넌트 7th 표기는 이 앱의 선택'},
  {id:'jpop',g:'jpop',name:'왕도 IV△7–V7–iii7–vi',maj:['IVmaj7','V7','iii7','vi'],min:null,src:'Wikipedia (Royal road progression)'},
  {id:'andal',g:'flam',name:'안달루시아 i–VII–VI–V',maj:null,min:['i','VII','VI','V'],src:'Wikipedia (Andalusian cadence). 단조 키에서 씁니다'},
@@ -230,9 +231,9 @@ function roman(c){
   const base=keyMode?MIN:MAJ;let i=base.indexOf(c.s),acc='';
   if(i<0){i=base.indexOf((c.s+1)%12);acc='♭';if(i<0){i=base.indexOf((c.s+11)%12);acc='♯'}}
   if(i<0)return '?';
-  const low=/^m/.test(c.q)||c.q==='dim';let n=NUM[i];if(low)n=n.toLowerCase();
+  const low=/^m(?!aj)/.test(c.q)||c.q==='dim';let n=NUM[i];if(low)n=n.toLowerCase();
   return acc+n+({'':'',m:'','7':'7',maj7:'maj7',m7:'7',m7b5:'ø7',dim:'°'}[c.q])}
-function ml(c){const off=((c.s-(keyMode?3:0))+12)%12,low=/^m/.test(c.q)||c.q==='dim';
+function ml(c){const off=((c.s-(keyMode?3:0))+12)%12,low=/^m(?!aj)/.test(c.q)||c.q==='dim';
   const t={0:['I','i'],2:['II','ii'],4:['III','iii'],5:['IV','iv'],7:['V','v'],9:['VI','vi'],10:['bVII','bvii'],8:['bVI','bvi'],3:['bIII','biii'],11:['VII','vii']}[off];
   return t?(low?t[1]:t[0]):'?'}
 const trans=(p,c)=>{const k=ml(p)+'>'+ml(c);return T[k]??(ml(p)===ml(c)?0:.3)};
