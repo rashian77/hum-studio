@@ -1,4 +1,5 @@
 import AVFoundation
+import QuartzCore
 import SwiftUI
 
 struct ContentView: View {
@@ -7,6 +8,9 @@ struct ContentView: View {
     @AppStorage("hs.bpb") private var bpb = 4
     @AppStorage("hs.bars") private var bars = 8
     @Environment(\.openURL) private var openURL
+    @State private var tapTempo = TapTempo()
+    @State private var tapInfo = ""
+    @State private var tapCount = 0
 
     private var busy: Bool { rec.mode != .idle }
 
@@ -15,6 +19,27 @@ struct ContentView: View {
             Form {
                 Section("박자") {
                     Stepper("템포 \(bpm) BPM", value: $bpm, in: 40...220)
+                    HStack {
+                        Button {
+                            tapCount += 1
+                            if let b = tapTempo.tap(at: CACurrentMediaTime()) {
+                                bpm = b
+                                tapInfo = "탭 \(tapTempo.taps.count)번 → \(b) BPM"
+                            } else {
+                                tapInfo = "한 번 더 박에 맞춰 눌러 주세요"
+                            }
+                        } label: {
+                            Label("탭 템포", systemImage: "hand.tap")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .sensoryFeedback(.impact(weight: .light), trigger: tapCount)
+                        if !tapInfo.isEmpty {
+                            Text(tapInfo)
+                                .font(.footnote.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                     Picker("박자표", selection: $bpb) {
                         Text("4/4").tag(4)
                         Text("3/4").tag(3)
@@ -74,6 +99,11 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("허밍 코드 스튜디오")
+            .task(id: tapCount) {
+                // 2초 동안 탭이 없으면 안내를 지운다 (다음 탭은 새로 시작된다).
+                try? await Task.sleep(for: .seconds(TapTempo.resetGap))
+                if !Task.isCancelled { tapInfo = "" }
+            }
         }
     }
 }

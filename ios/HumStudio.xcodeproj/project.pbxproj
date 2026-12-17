@@ -7,8 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		496D946EE6B80C08D3890DE3 /* TapTempoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC25A9633ABD22FE94BAF37E /* TapTempoTests.swift */; };
 		6F745A5FECC21479FBD1984C /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */; };
 		B664A0817287BB3CF298DFEC /* RecordingMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C83B40E7776E936153245F33 /* RecordingMathTests.swift */; };
+		BA7F51168C4E97B85E97FEEF /* TapTempo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6065BC961B3D35358C69F83D /* TapTempo.swift */; };
 		DFCFC58D29F636E1F6566C3C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4DBB5131424EA1C3228E5E96 /* Assets.xcassets */; };
 		E8E23B57F234F25C75F194E8 /* HumStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F739780BC719F08B120281B /* HumStudioApp.swift */; };
 		F10EE30B2B8ACFDD96ED4FFA /* RecordingMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8488E88A8422BD750FED5520 /* RecordingMath.swift */; };
@@ -30,11 +32,13 @@
 		1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HumStudioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4DBB5131424EA1C3228E5E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4F739780BC719F08B120281B /* HumStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumStudioApp.swift; sourceTree = "<group>"; };
+		6065BC961B3D35358C69F83D /* TapTempo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapTempo.swift; sourceTree = "<group>"; };
 		676DD1B1EBC4A56559520C02 /* HumStudio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HumStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8488E88A8422BD750FED5520 /* RecordingMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMath.swift; sourceTree = "<group>"; };
 		A4D7E5352F5822DCFDA661EC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C83B40E7776E936153245F33 /* RecordingMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMathTests.swift; sourceTree = "<group>"; };
 		F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
+		FC25A9633ABD22FE94BAF37E /* TapTempoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapTempoTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -59,6 +63,7 @@
 			isa = PBXGroup;
 			children = (
 				C83B40E7776E936153245F33 /* RecordingMathTests.swift */,
+				FC25A9633ABD22FE94BAF37E /* TapTempoTests.swift */,
 			);
 			path = HumStudioTests;
 			sourceTree = "<group>";
@@ -71,6 +76,7 @@
 				4F739780BC719F08B120281B /* HumStudioApp.swift */,
 				F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */,
 				8488E88A8422BD750FED5520 /* RecordingMath.swift */,
+				6065BC961B3D35358C69F83D /* TapTempo.swift */,
 			);
 			path = HumStudio;
 			sourceTree = "<group>";
@@ -178,6 +184,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B664A0817287BB3CF298DFEC /* RecordingMathTests.swift in Sources */,
+				496D946EE6B80C08D3890DE3 /* TapTempoTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -189,6 +196,7 @@
 				E8E23B57F234F25C75F194E8 /* HumStudioApp.swift in Sources */,
 				6F745A5FECC21479FBD1984C /* Recorder.swift in Sources */,
 				F10EE30B2B8ACFDD96ED4FFA /* RecordingMath.swift in Sources */,
+				BA7F51168C4E97B85E97FEEF /* TapTempo.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
