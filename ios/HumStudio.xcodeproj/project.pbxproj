@@ -7,17 +7,34 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6F745A5FECC21479FBD1984C /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */; };
+		B664A0817287BB3CF298DFEC /* RecordingMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C83B40E7776E936153245F33 /* RecordingMathTests.swift */; };
 		DFCFC58D29F636E1F6566C3C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4DBB5131424EA1C3228E5E96 /* Assets.xcassets */; };
 		E8E23B57F234F25C75F194E8 /* HumStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F739780BC719F08B120281B /* HumStudioApp.swift */; };
+		F10EE30B2B8ACFDD96ED4FFA /* RecordingMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8488E88A8422BD750FED5520 /* RecordingMath.swift */; };
 		F17DA3F8226F319E79CEF457 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D7E5352F5822DCFDA661EC /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		5EB60B5E5DDA3C5D1C787523 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C943761864F307EFD824275D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD203190B57CA77FBAA2FBC4;
+			remoteInfo = HumStudio;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		1B17DEA0B9D552B44F7F3E99 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HumStudioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4DBB5131424EA1C3228E5E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4F739780BC719F08B120281B /* HumStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumStudioApp.swift; sourceTree = "<group>"; };
 		676DD1B1EBC4A56559520C02 /* HumStudio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HumStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8488E88A8422BD750FED5520 /* RecordingMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMath.swift; sourceTree = "<group>"; };
 		A4D7E5352F5822DCFDA661EC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C83B40E7776E936153245F33 /* RecordingMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMathTests.swift; sourceTree = "<group>"; };
+		F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -33,8 +50,17 @@
 			isa = PBXGroup;
 			children = (
 				676DD1B1EBC4A56559520C02 /* HumStudio.app */,
+				1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A762EF7BBD0B7EDDCFDC0ED8 /* HumStudioTests */ = {
+			isa = PBXGroup;
+			children = (
+				C83B40E7776E936153245F33 /* RecordingMathTests.swift */,
+			);
+			path = HumStudioTests;
 			sourceTree = "<group>";
 		};
 		BFA676D36F98D971CB80D88B /* HumStudio */ = {
@@ -43,6 +69,8 @@
 				4DBB5131424EA1C3228E5E96 /* Assets.xcassets */,
 				A4D7E5352F5822DCFDA661EC /* ContentView.swift */,
 				4F739780BC719F08B120281B /* HumStudioApp.swift */,
+				F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */,
+				8488E88A8422BD750FED5520 /* RecordingMath.swift */,
 			);
 			path = HumStudio;
 			sourceTree = "<group>";
@@ -52,6 +80,7 @@
 			children = (
 				40931232F42AF244637B96FA /* Config */,
 				BFA676D36F98D971CB80D88B /* HumStudio */,
+				A762EF7BBD0B7EDDCFDC0ED8 /* HumStudioTests */,
 				94374528486C2013E79CD682 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,6 +88,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		4FD6627270DDD2462BFB056F /* HumStudioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 180C83804B5940C2FED9C31D /* Build configuration list for PBXNativeTarget "HumStudioTests" */;
+			buildPhases = (
+				978EAE89E8497AC6E5243E62 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BECF6BB6C7ABEC4CF645161E /* PBXTargetDependency */,
+			);
+			name = HumStudioTests;
+			packageProductDependencies = (
+			);
+			productName = HumStudioTests;
+			productReference = 1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		FD203190B57CA77FBAA2FBC4 /* HumStudio */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 466FE471F0FD876921EE261B /* Build configuration list for PBXNativeTarget "HumStudio" */;
@@ -86,6 +133,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					4FD6627270DDD2462BFB056F = {
+						ProvisioningStyle = Automatic;
+					};
 					FD203190B57CA77FBAA2FBC4 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -106,6 +156,7 @@
 			projectRoot = "";
 			targets = (
 				FD203190B57CA77FBAA2FBC4 /* HumStudio */,
+				4FD6627270DDD2462BFB056F /* HumStudioTests */,
 			);
 		};
 /* End PBXProject section */
@@ -122,16 +173,34 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		978EAE89E8497AC6E5243E62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B664A0817287BB3CF298DFEC /* RecordingMathTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BC7C332455402F2EE51243BD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				F17DA3F8226F319E79CEF457 /* ContentView.swift in Sources */,
 				E8E23B57F234F25C75F194E8 /* HumStudioApp.swift in Sources */,
+				6F745A5FECC21479FBD1984C /* Recorder.swift in Sources */,
+				F10EE30B2B8ACFDD96ED4FFA /* RecordingMath.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BECF6BB6C7ABEC4CF645161E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD203190B57CA77FBAA2FBC4 /* HumStudio */;
+			targetProxy = 5EB60B5E5DDA3C5D1C787523 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		42E932EA0E09D08E8CB8A790 /* Debug */ = {
@@ -199,6 +268,42 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
+		};
+		4DB6CB14EDAC3DC2F5A810FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rashian77.HumStudioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HumStudio.app/HumStudio";
+			};
+			name = Debug;
+		};
+		52CACE3E30950C13CDEE33AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rashian77.HumStudioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HumStudio.app/HumStudio";
+			};
+			name = Release;
 		};
 		9B240B7877A15B5F1A3C1F34 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -304,6 +409,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		180C83804B5940C2FED9C31D /* Build configuration list for PBXNativeTarget "HumStudioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DB6CB14EDAC3DC2F5A810FB /* Debug */,
+				52CACE3E30950C13CDEE33AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		466FE471F0FD876921EE261B /* Build configuration list for PBXNativeTarget "HumStudio" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

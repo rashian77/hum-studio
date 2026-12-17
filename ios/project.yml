@@ -29,3 +29,22 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  HumStudioTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - HumStudioTests
+    dependencies:
+      - target: HumStudio
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  HumStudio:
+    build:
+      targets:
+        HumStudio: all
+    test:
+      targets:
+        - HumStudioTests
