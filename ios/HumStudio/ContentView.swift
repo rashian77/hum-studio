@@ -8,6 +8,11 @@ struct ContentView: View {
     @AppStorage("hs.bpb") private var bpb = 4
     @AppStorage("hs.bars") private var bars = 8
     @Environment(\.openURL) private var openURL
+    @State private var studio: StudioModel?
+    @State private var showStudio = false
+    @State private var importing = false
+    @State private var analyzing = false
+    @State private var analyzeError = ""
     @State private var tapTempo = TapTempo()
     @State private var tapInfo = ""
     @State private var tapCount = 0
@@ -97,12 +102,89 @@ struct ContentView: View {
                         }
                     }
                 }
+
+                Section {
+                    if let t = rec.lastTake {
+                        Button("방금 녹음에 코드 입히기", systemImage: "music.note.list") { openTake(t) }
+                            .disabled(busy || analyzing)
+                    }
+                    Button("오디오 파일 불러오기", systemImage: "folder") { importing = true }
+                        .disabled(busy || analyzing)
+                    if analyzing { ProgressView("소리를 분석하는 중…") }
+                    if !analyzeError.isEmpty { Text(analyzeError).font(.footnote).foregroundStyle(.red) }
+                    if let s = studio, !showStudio {
+                        Button("이어서 보기: \(s.sourceName)", systemImage: "arrow.uturn.forward") { showStudio = true }
+                    }
+                } header: {
+                    Text("코드 입히기")
+                } footer: {
+                    Text("허밍을 MIDI로 바꾸지 않고, 소리의 12음 분포와 박 위치를 직접 읽어 코드 후보마다 맞는 정도와 이유를 보여 줘요. 음성 메모 파일도 불러올 수 있어요.")
+                }
             }
             .navigationTitle("허밍 코드 스튜디오")
+            .navigationDestination(isPresented: $showStudio) {
+                if let s = studio { StudioView(m: s) }
+            }
+            #if DEBUG
+            // 개발용: 시뮬레이터에서 `-demoFile <경로>`로 실행하면 그 파일을 바로 연다.
+            .task {
+                if studio == nil, let p = UserDefaults.standard.string(forKey: "demoFile") {
+                    let url = URL(fileURLWithPath: p)
+                    analyze(name: url.lastPathComponent, recOrigin: nil) { try AudioLoader.load(url) }
+                }
+            }
+            #endif
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.audio]) { result in
+                if case .success(let url) = result { openFile(url) }
+            }
             .task(id: tapCount) {
                 // 2초 동안 탭이 없으면 안내를 지운다 (다음 탭은 새로 시작된다).
                 try? await Task.sleep(for: .seconds(TapTempo.resetGap))
                 if !Task.isCancelled { tapInfo = "" }
+            }
+        }
+    }
+}
+
+extension ContentView {
+    private func openTake(_ t: Recorder.Take) {
+        // 녹음은 녹음한 레이트 그대로 분석한다 (웹앱도 녹음 버퍼를 그대로 쓴다).
+        analyze(name: "녹음 " + t.url.deletingPathExtension().lastPathComponent, recOrigin: t.origin) {
+            try AudioLoader.load(t.url, targetRate: nil)
+        }
+    }
+
+    private func openFile(_ url: URL) {
+        analyze(name: url.lastPathComponent, recOrigin: nil) {
+            let ok = url.startAccessingSecurityScopedResource()
+            defer { if ok { url.stopAccessingSecurityScopedResource() } }
+            return try AudioLoader.load(url)
+        }
+    }
+
+    fileprivate func analyze(name: String, recOrigin: Double?, load: @escaping @Sendable () throws -> ([Float], Double)) {
+        analyzing = true; analyzeError = ""
+        let song = StudioModel.savedSong(bpm: bpm, bpb: bpb, bars: bars)
+        Task {
+            let result: Result<(HumFeatures, [Float], Double)?, Error> = await Task.detached {
+                do {
+                    let (x, sr) = try load()
+                    return .success(HumFeatures.analyze(x, sampleRate: sr).map { ($0, x, sr) })
+                } catch { return .failure(error) }
+            }.value
+            analyzing = false
+            switch result {
+            case .failure(let e):
+                analyzeError = e.localizedDescription
+            case .success(nil):
+                analyzeError = "소리를 거의 못 찾았어요. 마이크 가까이에서 조금 더 크고 또렷하게 허밍해 주세요."
+            case .success(let v?):
+                let m = StudioModel(hum: v.0, samples: v.1, sampleRate: v.2, recOrigin: recOrigin, sourceName: name, song: song)
+                m.message = recOrigin != nil
+                    ? String(format: "녹음을 분석했어요. 소리 구간은 약 %.1f초입니다.", v.0.tE - v.0.tA)
+                    : String(format: "분석했어요. 소리 구간은 약 %.1f초입니다. 첫 소리가 몇 박째인지 맞는지 확인해 주세요.", v.0.tE - v.0.tA)
+                studio = m
+                showStudio = true
             }
         }
     }
