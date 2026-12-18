@@ -1,0 +1,490 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		008383EFB4C8C3CE3B7C2224 /* ChordPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5DF8945838C0D5CE2655D30 /* ChordPlayer.swift */; };
+		0A1926E07BEE435470EC048F /* Theory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547A26C012EB218DCCE149D2 /* Theory.swift */; };
+		232C637F4374780D301F8BA1 /* AudioLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F65D9247A8F17923E304779 /* AudioLoader.swift */; };
+		496D946EE6B80C08D3890DE3 /* TapTempoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC25A9633ABD22FE94BAF37E /* TapTempoTests.swift */; };
+		5E2F08EF57B96F022F0B742F /* ParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60F0DBAF1C637E51D38FC23 /* ParityTests.swift */; };
+		6F745A5FECC21479FBD1984C /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */; };
+		8661A6481E410A06DE80713A /* StudioModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E46E09B4DD6AF3933C0AAAE9 /* StudioModel.swift */; };
+		916B5DA71E3121DCC11387F7 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D528EAADB1B3A9F1C0AF35 /* StudioView.swift */; };
+		B664A0817287BB3CF298DFEC /* RecordingMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C83B40E7776E936153245F33 /* RecordingMathTests.swift */; };
+		BA7F51168C4E97B85E97FEEF /* TapTempo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6065BC961B3D35358C69F83D /* TapTempo.swift */; };
+		C31DD162A54EF20D31A3FEEE /* ChordFit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F121CE5AFC30EC7B3A655693 /* ChordFit.swift */; };
+		DFCFC58D29F636E1F6566C3C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4DBB5131424EA1C3228E5E96 /* Assets.xcassets */; };
+		E8B8BA75B2BB2EEA4369BE86 /* HumFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C0B3C16B7920097D2BD1E4A /* HumFeatures.swift */; };
+		E8E23B57F234F25C75F194E8 /* HumStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F739780BC719F08B120281B /* HumStudioApp.swift */; };
+		F10EE30B2B8ACFDD96ED4FFA /* RecordingMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8488E88A8422BD750FED5520 /* RecordingMath.swift */; };
+		F17DA3F8226F319E79CEF457 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D7E5352F5822DCFDA661EC /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5EB60B5E5DDA3C5D1C787523 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C943761864F307EFD824275D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD203190B57CA77FBAA2FBC4;
+			remoteInfo = HumStudio;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1B17DEA0B9D552B44F7F3E99 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HumStudioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2C0B3C16B7920097D2BD1E4A /* HumFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumFeatures.swift; sourceTree = "<group>"; };
+		3F65D9247A8F17923E304779 /* AudioLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLoader.swift; sourceTree = "<group>"; };
+		4DBB5131424EA1C3228E5E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4F739780BC719F08B120281B /* HumStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumStudioApp.swift; sourceTree = "<group>"; };
+		547A26C012EB218DCCE149D2 /* Theory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theory.swift; sourceTree = "<group>"; };
+		6065BC961B3D35358C69F83D /* TapTempo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapTempo.swift; sourceTree = "<group>"; };
+		676DD1B1EBC4A56559520C02 /* HumStudio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HumStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		75D528EAADB1B3A9F1C0AF35 /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
+		8488E88A8422BD750FED5520 /* RecordingMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMath.swift; sourceTree = "<group>"; };
+		A4D7E5352F5822DCFDA661EC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A60F0DBAF1C637E51D38FC23 /* ParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityTests.swift; sourceTree = "<group>"; };
+		B5DF8945838C0D5CE2655D30 /* ChordPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordPlayer.swift; sourceTree = "<group>"; };
+		C83B40E7776E936153245F33 /* RecordingMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMathTests.swift; sourceTree = "<group>"; };
+		E46E09B4DD6AF3933C0AAAE9 /* StudioModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioModel.swift; sourceTree = "<group>"; };
+		F121CE5AFC30EC7B3A655693 /* ChordFit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordFit.swift; sourceTree = "<group>"; };
+		F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
+		FC25A9633ABD22FE94BAF37E /* TapTempoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapTempoTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		40931232F42AF244637B96FA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				1B17DEA0B9D552B44F7F3E99 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		8F2456A68531C4628396EE68 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				3F65D9247A8F17923E304779 /* AudioLoader.swift */,
+				F121CE5AFC30EC7B3A655693 /* ChordFit.swift */,
+				2C0B3C16B7920097D2BD1E4A /* HumFeatures.swift */,
+				547A26C012EB218DCCE149D2 /* Theory.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		94374528486C2013E79CD682 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				676DD1B1EBC4A56559520C02 /* HumStudio.app */,
+				1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A762EF7BBD0B7EDDCFDC0ED8 /* HumStudioTests */ = {
+			isa = PBXGroup;
+			children = (
+				A60F0DBAF1C637E51D38FC23 /* ParityTests.swift */,
+				C83B40E7776E936153245F33 /* RecordingMathTests.swift */,
+				FC25A9633ABD22FE94BAF37E /* TapTempoTests.swift */,
+			);
+			path = HumStudioTests;
+			sourceTree = "<group>";
+		};
+		BFA676D36F98D971CB80D88B /* HumStudio */ = {
+			isa = PBXGroup;
+			children = (
+				4DBB5131424EA1C3228E5E96 /* Assets.xcassets */,
+				B5DF8945838C0D5CE2655D30 /* ChordPlayer.swift */,
+				A4D7E5352F5822DCFDA661EC /* ContentView.swift */,
+				4F739780BC719F08B120281B /* HumStudioApp.swift */,
+				F8F36E367CCC8BA5D96E7F4A /* Recorder.swift */,
+				8488E88A8422BD750FED5520 /* RecordingMath.swift */,
+				E46E09B4DD6AF3933C0AAAE9 /* StudioModel.swift */,
+				75D528EAADB1B3A9F1C0AF35 /* StudioView.swift */,
+				6065BC961B3D35358C69F83D /* TapTempo.swift */,
+				8F2456A68531C4628396EE68 /* Engine */,
+			);
+			path = HumStudio;
+			sourceTree = "<group>";
+		};
+		D2E3142B5349B59E0B094C0F = {
+			isa = PBXGroup;
+			children = (
+				40931232F42AF244637B96FA /* Config */,
+				BFA676D36F98D971CB80D88B /* HumStudio */,
+				A762EF7BBD0B7EDDCFDC0ED8 /* HumStudioTests */,
+				94374528486C2013E79CD682 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4FD6627270DDD2462BFB056F /* HumStudioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 180C83804B5940C2FED9C31D /* Build configuration list for PBXNativeTarget "HumStudioTests" */;
+			buildPhases = (
+				978EAE89E8497AC6E5243E62 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BECF6BB6C7ABEC4CF645161E /* PBXTargetDependency */,
+			);
+			name = HumStudioTests;
+			packageProductDependencies = (
+			);
+			productName = HumStudioTests;
+			productReference = 1DFC282232A2D0FF1AD4B817 /* HumStudioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FD203190B57CA77FBAA2FBC4 /* HumStudio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 466FE471F0FD876921EE261B /* Build configuration list for PBXNativeTarget "HumStudio" */;
+			buildPhases = (
+				BC7C332455402F2EE51243BD /* Sources */,
+				F011072CA52FC58CA5E38578 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HumStudio;
+			packageProductDependencies = (
+			);
+			productName = HumStudio;
+			productReference = 676DD1B1EBC4A56559520C02 /* HumStudio.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C943761864F307EFD824275D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4FD6627270DDD2462BFB056F = {
+						ProvisioningStyle = Automatic;
+					};
+					FD203190B57CA77FBAA2FBC4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F538C3AABE6611D2DCC97AE2 /* Build configuration list for PBXProject "HumStudio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D2E3142B5349B59E0B094C0F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 94374528486C2013E79CD682 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD203190B57CA77FBAA2FBC4 /* HumStudio */,
+				4FD6627270DDD2462BFB056F /* HumStudioTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F011072CA52FC58CA5E38578 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DFCFC58D29F636E1F6566C3C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		978EAE89E8497AC6E5243E62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E2F08EF57B96F022F0B742F /* ParityTests.swift in Sources */,
+				B664A0817287BB3CF298DFEC /* RecordingMathTests.swift in Sources */,
+				496D946EE6B80C08D3890DE3 /* TapTempoTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC7C332455402F2EE51243BD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				232C637F4374780D301F8BA1 /* AudioLoader.swift in Sources */,
+				C31DD162A54EF20D31A3FEEE /* ChordFit.swift in Sources */,
+				008383EFB4C8C3CE3B7C2224 /* ChordPlayer.swift in Sources */,
+				F17DA3F8226F319E79CEF457 /* ContentView.swift in Sources */,
+				E8B8BA75B2BB2EEA4369BE86 /* HumFeatures.swift in Sources */,
+				E8E23B57F234F25C75F194E8 /* HumStudioApp.swift in Sources */,
+				6F745A5FECC21479FBD1984C /* Recorder.swift in Sources */,
+				F10EE30B2B8ACFDD96ED4FFA /* RecordingMath.swift in Sources */,
+				8661A6481E410A06DE80713A /* StudioModel.swift in Sources */,
+				916B5DA71E3121DCC11387F7 /* StudioView.swift in Sources */,
+				BA7F51168C4E97B85E97FEEF /* TapTempo.swift in Sources */,
+				0A1926E07BEE435470EC048F /* Theory.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BECF6BB6C7ABEC4CF645161E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD203190B57CA77FBAA2FBC4 /* HumStudio */;
+			targetProxy = 5EB60B5E5DDA3C5D1C787523 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		42E932EA0E09D08E8CB8A790 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B17DEA0B9D552B44F7F3E99 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4DB6CB14EDAC3DC2F5A810FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rashian77.HumStudioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HumStudio.app/HumStudio";
+			};
+			name = Debug;
+		};
+		52CACE3E30950C13CDEE33AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rashian77.HumStudioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HumStudio.app/HumStudio";
+			};
+			name = Release;
+		};
+		9B240B7877A15B5F1A3C1F34 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B17DEA0B9D552B44F7F3E99 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C067AF8D219FE5079B5E350A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "허밍 코드";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "허밍을 녹음해 코드와 맞는지 분석합니다. 소리는 기기 밖으로 나가지 않습니다.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rashian77.humstudio;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		EC3692C7361EA818420E3A08 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "허밍 코드";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "허밍을 녹음해 코드와 맞는지 분석합니다. 소리는 기기 밖으로 나가지 않습니다.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rashian77.humstudio;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		180C83804B5940C2FED9C31D /* Build configuration list for PBXNativeTarget "HumStudioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DB6CB14EDAC3DC2F5A810FB /* Debug */,
+				52CACE3E30950C13CDEE33AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		466FE471F0FD876921EE261B /* Build configuration list for PBXNativeTarget "HumStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC3692C7361EA818420E3A08 /* Debug */,
+				C067AF8D219FE5079B5E350A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F538C3AABE6611D2DCC97AE2 /* Build configuration list for PBXProject "HumStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				42E932EA0E09D08E8CB8A790 /* Debug */,
+				9B240B7877A15B5F1A3C1F34 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C943761864F307EFD824275D /* Project object */;
+}
