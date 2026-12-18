@@ -32,6 +32,34 @@ struct StudioView: View {
                 playControls
             }
 
+            Section {
+                Text("키: \(m.song.keyName)").font(.title3.bold())
+                if let k = m.keySuggestion {
+                    let name = m.song.cname(s: (k.root - m.song.keyRoot + 12) % 12, q: k.mode == 1 ? "m" : "")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("허밍으로 추정한 키는 \(name)\(k.mode == 1 ? " (단조)" : " (장조)")이에요. 바꿀까요?")
+                        Text("나란한조(같은 음을 쓰는 장조·단조)와 헷갈릴 수 있어요.").font(.caption).foregroundStyle(.secondary)
+                        HStack {
+                            Button("바꾸기") { m.acceptKeySuggestion() }.buttonStyle(.borderedProminent)
+                            Button("그대로 두기") { m.keySuggestion = nil }.buttonStyle(.bordered)
+                        }
+                        .font(.footnote)
+                    }
+                }
+                Picker("키", selection: $m.song.keyRoot) {
+                    ForEach(0..<12, id: \.self) { Text(m.song.nm($0)).tag($0) }
+                }
+                Picker("장조·단조", selection: $m.song.keyMode) {
+                    Text("장조").tag(0); Text("단조").tag(1)
+                }
+                .pickerStyle(.segmented)
+                Button("허밍으로 키 추정") { m.estimateKey() }
+            } header: {
+                Text("곡의 키")
+            } footer: {
+                Text("키를 바꾸면 타임라인의 코드도 같은 도수로 옮겨져요.")
+            }
+
             Section("타임라인") {
                 TimelineBar(m: m, fit: fit, player: player)
                     .frame(height: 44)
@@ -84,15 +112,7 @@ struct StudioView: View {
                 ForEach(rows) { r in PresetRowView(m: m, row: r) }
             }
 
-            Section("키와 박자") {
-                Picker("키", selection: $m.song.keyRoot) {
-                    ForEach(0..<12, id: \.self) { Text(m.song.nm($0)).tag($0) }
-                }
-                Picker("장조·단조", selection: $m.song.keyMode) {
-                    Text("장조").tag(0); Text("단조").tag(1)
-                }
-                .pickerStyle(.segmented)
-                Button("허밍으로 키 추정") { m.estimateKey() }
+            Section("박자") {
                 Stepper("템포 \(m.song.bpm) BPM", value: $m.song.bpm, in: 40...220)
                 Picker("박자표", selection: $m.song.bpb) { Text("4/4").tag(4); Text("3/4").tag(3) }
                 Picker("리듬 느낌", selection: $m.song.feel) { Text("직선 8분").tag(0); Text("셔플").tag(1) }

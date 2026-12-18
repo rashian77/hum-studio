@@ -21,6 +21,8 @@ final class StudioModel: ObservableObject {
     @Published private(set) var origin = 0.0
     @Published private(set) var shift: Double?
     @Published var message = ""
+    /// 분석 직후 한 번 추정한 키. 지금 키와 다르면 바꿀지 묻는다 (저절로 바꾸지 않는다).
+    @Published var keySuggestion: (root: Int, mode: Int)?
     private(set) var lastPreset: Preset?
 
     var fit: ChordFit { ChordFit(hum: hum, song: song, origin: origin) }
@@ -34,6 +36,15 @@ final class StudioModel: ObservableObject {
         self.autoAlign = recOrigin == nil
         recalc()
         usePreset(Presets.all[0])
+        let k = hum.guessKey()
+        if k.root != song.keyRoot || k.mode != song.keyMode { keySuggestion = k }
+    }
+
+    func acceptKeySuggestion() {
+        guard let k = keySuggestion else { return }
+        song.keyRoot = k.root; song.keyMode = k.mode
+        keySuggestion = nil
+        message = "키를 \(song.keyName)로 바꿨어요. 나란한조(같은 음을 쓰는 장조·단조)와 헷갈릴 수 있으니 들어 보고 정해 주세요."
     }
 
     // MARK: 박 위치
@@ -74,6 +85,7 @@ final class StudioModel: ObservableObject {
     func estimateKey() {
         let k = hum.guessKey()
         song.keyRoot = k.root; song.keyMode = k.mode
+        keySuggestion = nil
         message = "키를 \(song.keyName)로 추정했어요. 나란한조(같은 음을 쓰는 장조·단조)와 헷갈릴 수 있어요."
     }
 

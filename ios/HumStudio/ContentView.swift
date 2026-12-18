@@ -7,6 +7,8 @@ struct ContentView: View {
     @AppStorage("hs.bpm") private var bpm = 92
     @AppStorage("hs.bpb") private var bpb = 4
     @AppStorage("hs.bars") private var bars = 8
+    @AppStorage("hs.keyRoot") private var keyRoot = 4
+    @AppStorage("hs.keyMode") private var keyMode = 0
     @Environment(\.openURL) private var openURL
     @State private var studio: StudioModel?
     @State private var showStudio = false
@@ -22,6 +24,22 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    let names = Song(keyRoot: keyRoot, keyMode: keyMode)
+                    Picker("키", selection: $keyRoot) {
+                        ForEach(0..<12, id: \.self) { Text(names.nm($0)).tag($0) }
+                    }
+                    Picker("장조·단조", selection: $keyMode) {
+                        Text("장조").tag(0); Text("단조").tag(1)
+                    }
+                    .pickerStyle(.segmented)
+                } header: {
+                    Text("곡의 키")
+                } footer: {
+                    Text("코드를 입힐 때 이 키로 시작해요. 모르겠으면 그대로 두고, 녹음 뒤 '허밍으로 키 추정'을 써 보세요.")
+                }
+                .disabled(busy)
+
                 Section("박자") {
                     Stepper("템포 \(bpm) BPM", value: $bpm, in: 40...220)
                     HStack {
